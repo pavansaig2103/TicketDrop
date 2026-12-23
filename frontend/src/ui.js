@@ -202,6 +202,7 @@ function Home() {
         /* @__PURE__ */ jsxs("div", { className: "hero-art", role: "button", tabIndex: 0, "aria-label": "Explore the live events lineup", onPointerMove: moveHeroArtwork, onPointerLeave: resetHeroArtwork, onClick: openDiscover, onKeyDown: (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openDiscover(); } }, children: [
           /* @__PURE__ */ jsx("div", { className: "orbit orbit-one" }),
           /* @__PURE__ */ jsx("div", { className: "orbit orbit-two" }),
+          /* @__PURE__ */ jsx("span", { className: "hero-art-satellite", "aria-hidden": true }),
           /* @__PURE__ */ jsxs("div", { className: "hero-art-label", children: [
             /* @__PURE__ */ jsxs("span", { children: [
               "THE NIGHT",

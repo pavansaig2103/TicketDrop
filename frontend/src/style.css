@@ -265,6 +265,7 @@ button {
   transform: perspective(900px) translate3d(var(--move-x, 0px), var(--move-y, 0px), 0) rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg));
   transition: transform 420ms cubic-bezier(.2,.75,.25,1), opacity 300ms ease, filter 300ms ease;
   will-change: transform;
+  animation: hero-art-float 7s ease-in-out infinite;
 }
 .hero-art:hover,
 .hero-art:focus-visible {
@@ -324,10 +325,42 @@ button {
 }
 .orbit-one {
   inset: 24px -7px 52px 7px;
+  animation: orbit-one-drift 42s linear infinite;
 }
 .orbit-two {
   inset: 0 48px 6px -22px;
   transform: rotate(33deg);
+  animation: orbit-two-drift 56s linear infinite;
+}
+.hero-art-satellite {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  border-radius: 50%;
+  background: #ffd9e5;
+  box-shadow: 0 0 9px 3px #f17aa9aa, 0 0 24px 7px #e64b8844;
+  pointer-events: none;
+  animation: satellite-orbit 25s linear infinite;
+}
+@keyframes hero-art-float {
+  0%, 100% { translate: 0 0; scale: 1; }
+  50% { translate: 0 -8px; scale: 1.012; }
+}
+@keyframes orbit-one-drift {
+  from { transform: rotate(-30deg); }
+  to { transform: rotate(330deg); }
+}
+@keyframes orbit-two-drift {
+  from { transform: rotate(33deg); }
+  to { transform: rotate(-327deg); }
+}
+@keyframes satellite-orbit {
+  from { transform: rotate(0deg) translateX(178px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(178px) rotate(-360deg); }
 }
 .hero-art-label {
   position: absolute;
@@ -354,6 +387,20 @@ button {
   color: #f9b0ca;
   transform: rotate(13deg);
   transition: transform 260ms ease, background 260ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art,
+  .orbit-one,
+  .orbit-two,
+  .hero-art-satellite {
+    animation: none;
+  }
+  .hero-art,
+  .orbit,
+  .hero-art-stamp,
+  .hero-art-action {
+    transition: none;
+  }
 }
 .hero-index {
   position: absolute;
