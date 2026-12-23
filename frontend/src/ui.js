@@ -39,6 +39,26 @@ function useEvents() {
   }, []);
   return { data, error };
 }
+function moveHeroArtwork(event) {
+  const art = event.currentTarget;
+  const bounds = art.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+  const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+  art.style.setProperty("--tilt-x", `${x * 9}deg`);
+  art.style.setProperty("--tilt-y", `${y * -9}deg`);
+  art.style.setProperty("--move-x", `${x * 9}px`);
+  art.style.setProperty("--move-y", `${y * 9}px`);
+  art.style.setProperty("--light-x", `${50 + x * 22}%`);
+  art.style.setProperty("--light-y", `${44 + y * 22}%`);
+}
+function resetHeroArtwork(event) {
+  const art = event.currentTarget;
+  for (const property of ["--tilt-x", "--tilt-y", "--move-x", "--move-y", "--light-x", "--light-y"])
+    art.style.removeProperty(property);
+}
+function openDiscover() {
+  document.getElementById("discover")?.scrollIntoView({ behavior: "smooth" });
+}
 function Poster({
   event,
   index,
@@ -157,7 +177,7 @@ function Home() {
             /* @__PURE__ */ jsxs(
               "button",
               {
-                onClick: () => document.getElementById("discover")?.scrollIntoView({ behavior: "smooth" }),
+                onClick: openDiscover,
                 children: [
                   "Explore ",
                   /* @__PURE__ */ jsx(ArrowRight, { size: 16 })
@@ -179,7 +199,7 @@ function Home() {
             ] })
           ] })
         ] }),
-        /* @__PURE__ */ jsxs("div", { className: "hero-art", children: [
+        /* @__PURE__ */ jsxs("div", { className: "hero-art", role: "button", tabIndex: 0, "aria-label": "Explore the live events lineup", onPointerMove: moveHeroArtwork, onPointerLeave: resetHeroArtwork, onClick: openDiscover, onKeyDown: (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openDiscover(); } }, children: [
           /* @__PURE__ */ jsx("div", { className: "orbit orbit-one" }),
           /* @__PURE__ */ jsx("div", { className: "orbit orbit-two" }),
           /* @__PURE__ */ jsxs("div", { className: "hero-art-label", children: [
@@ -194,7 +214,8 @@ function Home() {
             "TD",
             /* @__PURE__ */ jsx("br", {}),
             "LIVE"
-          ] })
+          ] }),
+          /* @__PURE__ */ jsxs("span", { className: "hero-art-action", children: ["EXPLORE THE LINEUP", /* @__PURE__ */ jsx(ArrowRight, { size: 13 })] })
         ] }),
         /* @__PURE__ */ jsxs("div", { className: "hero-index", children: [
           "01 ",
