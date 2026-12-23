@@ -1,0 +1,13 @@
+import { Router } from "express";
+import { rateLimit } from "express-rate-limit";
+import { register, login, me, listUsers, updateUserRole } from "../controllers/authController.js";
+import { protect, allow } from "../security.js";
+import { asyncHandler } from "../middleware/asyncHandler.js";
+const router = Router();
+const limiter = rateLimit({ windowMs: 60000, limit: 10 });
+router.post("/register", limiter, asyncHandler(register));
+router.post("/login", limiter, asyncHandler(login));
+router.get("/me", protect, asyncHandler(me));
+router.get("/users", protect, allow("admin"), asyncHandler(listUsers));
+router.patch("/users/:id/role", protect, allow("admin"), asyncHandler(updateUserRole));
+export { router as authRoutes };

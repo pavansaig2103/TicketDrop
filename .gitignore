@@ -1,0 +1,10 @@
+node_modules/
+frontend/dist/
+backend/dist/
+backend/.env
+.env
+.env.local
+*.env.local
+backend/uploads/*
+backend/data/*.sqlite*
+!.gitkeep
