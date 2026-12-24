@@ -74,8 +74,89 @@ const shows = [
     "#0f766e",
   ],
 ];
+const additionalShows = [
+  {
+    title: "Velvet Skyline Sessions",
+    eventType: "Rooftop Jazz & Soul Night",
+    city: "Hyderabad",
+    venue: "Skyline Social, Jubilee Hills",
+    genre: "Music",
+    posterKey: "rooftop-rhythm",
+    description: "Golden hour rolls into a late-night live set as Hyderabad musicians blend smoky saxophone, brushed drums and warm neo-soul vocals above the city. Settle in for two intimate performance sets, a short intermission and a relaxed after-hours close. Rooftop seating is grouped by ticket tier, with the clearest skyline views from the lounge section.",
+    duration: "4 hours",
+    daysFromNow: 34,
+    tiers: [
+      { name: "Skyline Lounge", price: 2899, totalSeats: 40 },
+      { name: "Reserved Table", price: 1499, totalSeats: 100 },
+      { name: "General Entry", price: 599, totalSeats: 180 },
+    ],
+  },
+  {
+    title: "Deccan After Dark",
+    eventType: "Street Food & Night Bazaar",
+    city: "Hyderabad",
+    venue: "People's Plaza, Necklace Road",
+    genre: "Food & Drink",
+    posterKey: "deccan-night-bazaar",
+    description: "A lively open-air food trail brings local kitchens, independent makers and late-night music together along the lakefront. Follow the aroma from live dosa counters to charcoal grills, regional sweets and small-batch chai, then stay for acoustic sets and a lantern-lit bazaar. Browse more than forty stalls at your own pace; tasting vouchers are available as an add-on at the entrance.",
+    duration: "6 hours",
+    daysFromNow: 39,
+    tiers: [
+      { name: "Food Trail Pass", price: 1499, totalSeats: 100 },
+      { name: "Family Entry", price: 799, totalSeats: 240 },
+      { name: "Evening Entry", price: 399, totalSeats: 400 },
+    ],
+  },
+  {
+    title: "Glow State: Light Garden",
+    eventType: "Immersive Light Art Festival",
+    city: "Hyderabad",
+    venue: "HITEX Exhibition Centre",
+    genre: "Art & Culture",
+    posterKey: "glow-state",
+    description: "Step into a sequence of immersive light rooms where colour, sound and motion transform the space around you. Walk the luminous pathway, trigger responsive installations, discover work by emerging visual artists and finish beneath a canopy of moving lights. Timed entry keeps each session comfortable, and the final room opens into a quiet lounge for photos and a breather.",
+    duration: "3 hours",
+    daysFromNow: 45,
+    tiers: [
+      { name: "After Dark Plus", price: 2299, totalSeats: 80 },
+      { name: "Immersive Entry", price: 1199, totalSeats: 220 },
+      { name: "Student Entry", price: 599, totalSeats: 320 },
+    ],
+  },
+];
+
+async function seedAdditionalEvents() {
+  const organizer = await User.findOne({ email: "organizer@ticketdrop.demo" });
+  for (const show of additionalShows) {
+    const existing = await Event.findOne({ title: show.title, demo: true });
+    if (existing) continue;
+    const { daysFromNow, ...eventFields } = show;
+    const event = await Event.create({
+      ...eventFields,
+      eventDate: new Date(Date.now() + daysFromNow * 86400000),
+      demo: true,
+      organizerId: organizer?._id,
+      status: "published",
+    });
+    const seats = event.tiers.flatMap((tier, tierIndex) =>
+      Array.from({ length: tier.totalSeats }, (_, index) => ({
+        eventId: event._id,
+        seatNumber: `${String.fromCharCode(65 + tierIndex)}-${String(index + 1).padStart(3, "0")}`,
+        tier: tier.name,
+        price: tier.price,
+        status: "available",
+      })),
+    );
+    await Seat.insertMany(seats, { ordered: true });
+    console.log(`Seeded ${event.title} (${seats.length} seats)`);
+  }
+}
+
 async function seedDemo() {
-  if (process.env.NODE_ENV === "production") return;
+  if (process.env.NODE_ENV === "production") {
+    await seedAdditionalEvents();
+    return;
+  }
   const accounts = [
     ["Demo Buyer", "buyer@ticketdrop.demo", "buyer"],
     ["Demo Organizer", "organizer@ticketdrop.demo", "organizer"],
@@ -131,6 +212,8 @@ async function seedDemo() {
     }
   }
 
+  await seedAdditionalEvents();
+
   // Reserve a stable, varied sample of seats on demo events. These are real
   // confirmed demo bookings, so inventory and sales metrics agree and the
   // reserved seats cannot be selected by a new buyer. Never seed on production.
@@ -173,4 +256,4 @@ async function seedDemo() {
   }
 }
 
-export { seedDemo };
+export { seedDemo, seedAdditionalEvents };

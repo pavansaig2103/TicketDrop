@@ -10,4 +10,7 @@ The JPG files in this directory are bundled copies of Unsplash photos. They are 
 | `champions-arena.jpg` | With Paul | [Basketball court in a large arena](https://unsplash.com/photos/a-basketball-court-in-a-large-arena-with-fans-eEnokNtvnoo) |
 | `starlight-symphony.jpg` | Joakim Kingstrom | [Orchestra performing on a stage with dramatic lighting](https://unsplash.com/photos/orchestra-performing-on-a-stage-with-dramatic-lighting-YS6hDHE4ltQ) |
 | `futureverse.jpg` | Carlos Gil | [Speaker presenting on stage to an audience](https://unsplash.com/photos/speaker-presenting-on-stage-to-an-audience-AsxOJcsaR4g) |
+| `rooftop-rhythm.jpg` | David Kimmel Ossa | [Musician playing saxophone in blue stage lighting](https://unsplash.com/photos/musician-playing-saxophone-in-blue-stage-lighting-Lgx6Q7JCInw) |
+| `deccan-night-bazaar.jpg` | Mateo Krossler | [Street food stalls at night with glowing lanterns](https://unsplash.com/photos/street-food-stalls-at-night-with-glowing-lanterns-clPIRf6n9EM) |
+| `glow-state.jpg` | Diogo Lemos | [Vibrant neon light art installation with a long glowing pathway](https://unsplash.com/photos/vibrant-neon-light-art-installation-with-a-long-glowing-pathway-FU4b-njMWec) |
 

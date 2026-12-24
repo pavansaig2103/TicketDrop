@@ -64,7 +64,7 @@ function Poster({
   index,
   large = false
 }) {
-  const artwork = ["neon-nights", "echoes-of-india", "midnight-laughs", "champions-arena", "starlight-symphony", "futureverse"][index % 6];
+  const artwork = event.posterKey || ["neon-nights", "echoes-of-india", "midnight-laughs", "champions-arena", "starlight-symphony", "futureverse"][index % 6];
   return /* @__PURE__ */ jsxs(
     "div",
     {
@@ -247,7 +247,10 @@ function Home() {
             "Comedy",
             "Sports",
             "Classical",
-            "Technology"
+            "Technology",
+            "Music",
+            "Food & Drink",
+            "Art & Culture"
           ].map((x) => /* @__PURE__ */ jsx(
             "button",
             {

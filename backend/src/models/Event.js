@@ -10,6 +10,7 @@ const schema = new Schema(
     eventDate: { type: Date, required: true, index: true },
     duration: { type: String, default: "3 hours" },
     bannerPath: String,
+    posterKey: { type: String, trim: true, maxlength: 100 },
     organizerId: { type: Schema.Types.ObjectId, ref: "User" },
     demo: { type: Boolean, default: false },
     tiers: [
